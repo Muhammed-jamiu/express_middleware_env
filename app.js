@@ -22,6 +22,7 @@ const students = [
 
 app.get("/api/students", (req, res) => {
   res.send(students);
+  console.log(`App environment: ${app.get("env")}`);
 });
 
 app.get("/api/students/:id", (req, res) => {
@@ -85,22 +86,11 @@ app.delete("/api/students/:id", (req, res) => {
 //environment variable setup
 
 //testing environment variable
-if (!isProd) {
-  app.use(require("morgan")("dev"));
-  console.log("Development env: Morgan is enable...");
-} else {
-  console.log("Production env:Morgan is disable...");
-}
-
-// const dev = "development";
-// const prod = "production";
-
-// if (process.env.NODE_ENV === prod) {
-//   console.log("App is running in production mode and error details are hidden");
+// if (!isProd) {
+//   app.use(require("morgan")("dev"));
+//   console.log("Development env: Morgan is enable...");
 // } else {
-//   console.log(
-//     "App is running in development mode and error details are visible",
-//   );
+//   console.log("Production env:Morgan is disable...");
 // }
 
 //server listen setup
