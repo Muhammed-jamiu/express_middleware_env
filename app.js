@@ -22,7 +22,6 @@ const students = [
 
 app.get("/api/students", (req, res) => {
   res.send(students);
-  console.log(`App environment: ${app.get("env")}`);
 });
 
 app.get("/api/students/:id", (req, res) => {
@@ -84,6 +83,10 @@ app.delete("/api/students/:id", (req, res) => {
 });
 
 //environment variable setup
+
+// the two ways to get current environment mood
+const getEnv = app.get("env"); // first way to get the env mood, if not set it return development env, because express set the default env to development
+const env = process.env.NODE_ENV || "development"; // second way to get the env mood
 
 //testing environment variable
 // if (!isProd) {
