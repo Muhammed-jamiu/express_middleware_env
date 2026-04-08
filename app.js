@@ -1,0 +1,111 @@
+const express = require("express");
+//const Joi = require("joi");
+const app = express();
+const helmet = require("helmet");
+const morgan = require("morgan");
+const { isDev, isProd, isTest } = require("./config/config");
+
+//use  middleware
+app.use(express.json());
+app.use(helmet());
+app.use(morgan("tiny"));
+
+// creating middleware in a separate file and importing it here
+//const logger = require("./middlewaere/logger");
+//app.use(logger.log);
+
+const students = [
+  { id: 1, name: "Alice", age: 20 },
+  { id: 2, name: "Bob", age: 22 },
+  { id: 3, name: "Charlie", age: 21 },
+];
+
+app.get("/api/students", (req, res) => {
+  res.send(students);
+});
+
+app.get("/api/students/:id", (req, res) => {
+  const studentId = parseInt(req.params.id);
+  const student = students.find((s) => s.id === studentId);
+
+  if (!student) {
+    return res.status(404).send("Student not found");
+  }
+  res.json(student);
+});
+
+// create a new student
+app.post("/api/students", (req, res) => {
+  const newStudent = {
+    id: students.length + 1,
+    name: req.body.name,
+    age: req.body.age,
+  };
+
+  if (!req.body.name || !req.body.age) {
+    return res.status(400).send("Student with the given ID is not Found");
+  }
+
+  students.push(newStudent);
+  res.status(201).send(newStudent);
+});
+
+// update a student
+app.put("/api/students/:id", (req, res) => {
+  const studentId = parseInt(req.params.id);
+  const student = students.find((s) => s.id === studentId);
+
+  if (!student) {
+    return res.status(404).send("Student not found");
+  }
+  if (!req.body.name || !req.body.age) {
+    return res.status(400).send("Name and age are required");
+  }
+  student.name = req.body.name;
+  student.age = req.body.age;
+  res.json(student);
+});
+
+// delete a student
+app.delete("/api/students/:id", (req, res) => {
+  const studentId = parseInt(req.params.id);
+  const student = students.find((s) => s.id === studentId);
+
+  if (!student) {
+    return res.status(404).send("Student not found");
+  }
+
+  //deleting section
+  const delStudent = students.indexOf(student);
+  students.splice(delStudent, 1);
+  res.json(student);
+  //res.json(delStudent)
+});
+
+//environment variable setup
+
+//testing environment variable
+if (!isProd) {
+  app.use(require("morgan")("dev"));
+  console.log("Development env: Morgan is enable...");
+} else {
+  console.log("Production env:Morgan is disable...");
+}
+
+// const dev = "development";
+// const prod = "production";
+
+// if (process.env.NODE_ENV === prod) {
+//   console.log("App is running in production mode and error details are hidden");
+// } else {
+//   console.log(
+//     "App is running in development mode and error details are visible",
+//   );
+// }
+
+//server listen setup
+const port = process.env.PORT || 5000;
+
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
+});
