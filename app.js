@@ -1,14 +1,30 @@
+require("dotenv").config();
 const express = require("express");
 //const Joi = require("joi");
 const app = express();
 const helmet = require("helmet");
 const morgan = require("morgan");
-const { isDev, isProd, isTest } = require("./config/config");
+
+// accessing the port value from the .env file
+const PORT = process.env.PORT || 3000;
+app.get("/", (req, res) => {
+  res.send(
+    `Server is running on port ${PORT} and name is ${process.env.NAME} and env is ${process.env.NODE_ENV} and the password is ${process.env.PASSWORD}`,
+  );
+  console.log(
+    `Server is running on port ${PORT} and name is ${process.env.NAME} and env is ${process.env.NODE_ENV} and the password is ${process.env.PASSWORD}`,
+  );
+});
 
 //use  middleware
 app.use(express.json());
 app.use(helmet());
 app.use(morgan("tiny"));
+
+// accessing values from the .env file
+
+// const name = process.env.NAME;
+// console.log(`Server is running on port ${envPort} and name is ${name}`);
 
 // creating middleware in a separate file and importing it here
 //const logger = require("./middlewaere/logger");
@@ -97,8 +113,8 @@ const env = process.env.NODE_ENV || "development"; // second way to get the env 
 // }
 
 //server listen setup
-const port = process.env.PORT || 5000;
+//const port = process.env.PORT || 5000;
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });
