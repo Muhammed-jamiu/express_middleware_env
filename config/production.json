@@ -1,0 +1,7 @@
+{
+  "name": "My Express App Production",
+  "mail": {
+    "server": "smtp.example.com",
+    "host": "prod-mail-server"
+  }
+}
